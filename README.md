@@ -69,6 +69,7 @@ valle-petra/
 | Originales, credenciales y datos privados **fuera del repositorio** | Filtraciones en un repositorio público | `.gitignore` y proceso |
 | **Aviso antifraude** en la página de reservas: solo canales oficiales | Fraude de reservas falsas, común en turismo | [`site/reservas.html`](site/reservas.html) |
 | HTTPS forzado y una sola dirección canónica (`www` → raíz) | Mezcla de contenido, suplantación y confusión de dominios | Cloudflare |
+| **Página 404 real** (código 404, no la portada con 200) | Que buscadores y monitoreo confundan rutas inexistentes o sondeos con páginas válidas | [`site/404.html`](site/404.html) |
 
 **Verificarlo tú mismo**
 
@@ -80,7 +81,6 @@ curl -sI https://vallepetra.cl
 
 - Registros anti-suplantación de correo: SPF `-all`, DMARC `p=reject` y MX nulo, porque el dominio no envía correo.
 - DNSSEC desde Cloudflare.
-- Página `404.html` propia.
 - Revisar la CSP cuando se integre un motor de reservas, que agrega terceros y datos de pago a la superficie de ataque.
 
 ## Trabajar en local

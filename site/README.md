@@ -7,6 +7,7 @@ Se pasó desde `design/claude-design/valle-petra-marca.html` (diseño aprobado) 
 site/
 ├── index.html            la portada; las tarjetas y galerías están escritas en el HTML
 ├── reservas.html         canales oficiales de reserva (WhatsApp, Airbnb, Booking)
+├── 404.html              página de error para rutas que no existen
 ├── css/
 │   ├── fuentes.css       Fraunces (con SOFT/WONK) y Figtree, alojadas en fonts/
 │   ├── tokens.css        colores de marca y de modo claro/oscuro, tipografías
@@ -44,6 +45,15 @@ Los botones "Reservar tu estadía" de la portada llevan a `reservas.html`. Usa l
 - El menú, el menú de celular y el pie están **copiados** de `index.html`: si cambias uno, cambia el otro.
 - Airbnb y Booking muestran "Perfil próximamente". Cuando existan los perfiles, cambia el `<span class="canal-pronto">` por el enlace que está comentado justo arriba.
 - En Cloudflare, `reservas.html` también responde en `/reservas` (sin extensión).
+
+## Página 404
+
+Cloudflare Pages entrega `404.html` con código **404** en cualquier ruta que no exista. Sin ese archivo respondía la portada con código 200, y los buscadores podían tomar direcciones inexistentes como páginas reales.
+
+- Todas sus rutas son **absolutas** (`/css/…`, `/reservas`), porque se muestra en cualquier profundidad, por ejemplo `/img/x/no-existe`.
+- Lleva `noindex` siempre, aunque el resto del sitio lo deje de llevar.
+- Menú, menú de celular y pie están copiados de `reservas.html`: si cambias esas partes, cambia las tres páginas.
+- `tools/web/servidor.py` la sirve igual que Cloudflare, para probarla en local.
 
 ## Cabeceras de seguridad
 

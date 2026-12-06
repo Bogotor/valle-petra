@@ -8,12 +8,14 @@ si algo queda bloqueado, el navegador lo avisa en la consola.
 
 Entiende el subconjunto de _headers que usa el sitio: una ruta por línea (exacta
 o con *) y, debajo, líneas con sangría "Nombre: valor". Como Cloudflare, no sirve
-el propio archivo _headers.
+el propio archivo _headers, responde /reservas con reservas.html y, si una ruta no
+existe, entrega 404.html con código 404.
 """
 import argparse
 import fnmatch
 import functools
 import http.server
+import io
 import os
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -43,9 +45,27 @@ class Manejador(http.server.SimpleHTTPRequestHandler):
 
     def send_head(self):
         if os.path.basename(self.ruta()) == "_headers":
+            return self.pagina_404()
+        local = self.translate_path(self.ruta())
+        if not os.path.exists(local):
+            if os.path.isfile(local + ".html"):  # /reservas -> reservas.html
+                self.path = self.ruta() + ".html"
+            else:
+                return self.pagina_404()
+        return super().send_head()
+
+    def pagina_404(self):
+        """Como Cloudflare Pages: 404.html con código 404 (o el error simple si no existe)."""
+        ruta = os.path.join(SITIO, "404.html")
+        if not os.path.isfile(ruta):
             self.send_error(404)
             return None
-        return super().send_head()
+        datos = open(ruta, "rb").read()
+        self.send_response(404)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(datos)))
+        self.end_headers()
+        return io.BytesIO(datos)
 
     def end_headers(self):
         for patron, cabeceras in self.reglas:
