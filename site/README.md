@@ -19,6 +19,7 @@ site/
 ├── fonts/                woff2 recortadas a latín, con sus licencias OFL
 ├── img/                  WebP sin metadatos (los genera tools/web/recursos.py)
 ├── _headers              cabeceras de seguridad que aplica Cloudflare Pages (no se publica)
+├── robots.txt, sitemap.xml  qué páginas pueden rastrear los buscadores
 └── favicon.*, site.webmanifest
 ```
 
@@ -97,7 +98,10 @@ Llevan `data-pendiente` en el HTML y se muestran entre corchetes:
 ## Antes de lanzar
 
 - `index.html` lleva `<meta name="robots" content="noindex">` para que los buscadores no muestren el sitio mientras tenga fotos provisorias y datos pendientes. Quítalo cuando esté listo para clientes.
+- Lo mismo para `reservas.html`.
 - No bloquees el sitio con `robots.txt` (`Disallow`): el buscador dejaría de leer la página y no vería el `noindex`.
+- Al lanzar, envía `https://vallepetra.cl/sitemap.xml` en Google Search Console.
+- `index.html` trae datos estructurados (`LodgingBusiness`, en JSON-LD): cuando confirmes precios o capacidades, agrégalos ahí también. Se validan en https://search.google.com/test/rich-results.
 
 ## Dominio
 

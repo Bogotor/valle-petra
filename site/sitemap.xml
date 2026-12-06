@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Páginas que el sitio quiere en los buscadores. La 404 no va: no es contenido. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://vallepetra.cl/</loc>
+  </url>
+  <url>
+    <loc>https://vallepetra.cl/reservas</loc>
+  </url>
+</urlset>

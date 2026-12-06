@@ -20,6 +20,37 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Logo de Valle Petra sobre fondo terracota">
+  <link rel="canonical" href="https://vallepetra.cl/">
+  <!-- Datos estructurados para Google: qué es Valle Petra, dónde está y cómo contactarlo.
+       Es JSON, no código: el navegador no lo ejecuta, así que la CSP (script-src 'self') no lo bloquea
+       ni hace falta abrirla. Solo datos confirmados: sin precios ni capacidades [pendientes]. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LodgingBusiness",
+    "name": "Valle Petra",
+    "description": "Refugio boutique familiar en el Valle del Elqui: dos domos y tres cabañas entre piedra y cielo, con piscina, quincho, fogón y tinas calientes.",
+    "url": "https://vallepetra.cl/",
+    "logo": "https://vallepetra.cl/icon-512.png",
+    "image": "https://vallepetra.cl/img/compartir.png",
+    "telephone": "+56990976513",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Sector La Compañía",
+      "addressLocality": "Vicuña",
+      "addressRegion": "Coquimbo",
+      "addressCountry": "CL"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": -30.050258, "longitude": -70.714189 },
+    "sameAs": ["https://www.instagram.com/vallepetraelqui/"],
+    "amenityFeature": [
+      { "@type": "LocationFeatureSpecification", "name": "Piscina", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Tinas calientes", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Quincho", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Fogón", "value": true }
+    ]
+  }
+  </script>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#AA4529" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111832" media="(prefers-color-scheme: dark)">

@@ -1,0 +1,7 @@
+# Todo el sitio se puede rastrear. No se bloquea nada aquí a propósito: mientras
+# las páginas lleven <meta name="robots" content="noindex">, el buscador tiene que
+# poder leerlas para ver ese noindex (si robots.txt las bloqueara, no lo vería).
+User-agent: *
+Allow: /
+
+Sitemap: https://vallepetra.cl/sitemap.xml
