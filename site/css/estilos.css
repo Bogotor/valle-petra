@@ -880,7 +880,9 @@ html[data-theme="dark"] .lodge-note { box-shadow: 0 6px 18px rgba(0,0,0,.22), 0 
 @media (min-width: 720px) {
   .mosaic {
     grid-template-columns: repeat(6, 1fr);
-    grid-auto-rows: 220px;
+    /* Filas más altas en pantallas grandes: con 220 px fijos, las fotos verticales
+       (jardines) quedaban recortadas a una franja delgada. */
+    grid-auto-rows: clamp(220px, 21vw, 300px);
     gap: 20px;
   }
   .m-1 { grid-column: span 4; grid-row: span 2; }
