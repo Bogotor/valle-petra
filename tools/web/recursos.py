@@ -4,7 +4,7 @@ Uso (desde la raíz del repo):
     python3 -I tools/web/recursos.py --originales ../valle-petra-fotos-originales
 
 Fuentes de las imágenes:
-- Fotos reales: la carpeta de originales (ProRAW .DNG, .JPG, .PNG), fuera del repo.
+- Fotos reales: la carpeta de originales (ProRAW .DNG, .JPG, .PNG o .WEBP ya retocado), fuera del repo.
   Se buscan por nombre de archivo en cualquier subcarpeta.
 - Foto del encabezado, fotos provisorias y adornos diaguitas: salen del paquete
   design/claude-design/valle-petra-marca.html (van dentro como base64).
@@ -54,6 +54,15 @@ REALES = {
     "alojamientos/cabana-comedor": "IMG_6225.DNG",
     "alojamientos/cabana-bano": "IMG_6228.DNG",
     "espacios/jardines-1": "IMG_6235.DNG",
+    # Exteriores (2026-12): WebP ya retocados a partir de IMG_6689–6714.DNG
+    # (limpieza de mangueras, reflejos y objetos sueltos). No traen EXIF ni orientación.
+    "alojamientos/domo-frontis": "valle-petra-domo-01.webp",
+    "alojamientos/chanar-frontis": "valle-petra-cabana-dos-pisos-01.webp",
+    "alojamientos/chanar-exterior": "valle-petra-cabana-dos-pisos-02.webp",
+    "alojamientos/cabana-frontis": "valle-petra-cabana-terraza-01.webp",
+    "alojamientos/cabana-exterior": "valle-petra-cabana-terraza-02.webp",
+    "espacios/fogon-1": "valle-petra-fogon-01.webp",
+    "espacios/fogon-2": "valle-petra-fogon-02.webp",
 }
 ANCHOS_REALES = (800, 1200)  # tarjeta y visor de galería
 
@@ -63,11 +72,6 @@ ENCABEZADO = "9903f11e-d6ae-4758-a0ee-3fc071e34478"  # foto propia del valle, 25
 # Provisorias: fotos de stock del diseño, NO son de Valle Petra.
 # Reemplazarlas por fotos reales en cuanto existan (mismo nombre de archivo).
 PROVISORIAS = {
-    "frontis-anku": "2a0a052d-c0df-46d4-8996-f455aefadf09",
-    "frontis-llullu": "107b5c19-a3c5-45e2-81c0-1029cf39264f",
-    "frontis-chanar": "e08c5042-7541-4960-9825-c8463697b078",
-    "frontis-antay": "4eb3c355-d9c5-4c8a-9334-d463a82f1616",
-    "frontis-cachi": "a55544c9-bf0f-4169-8c1a-b6d183bc28bf",
     "piscina-1": "9a600537-0f45-41d3-98d2-e2cc11ee5996",
     "piscina-2": "c21e9b3f-ff63-414c-ac02-d7b49354981a",
     "piscina-3": "18c84129-a6c5-47db-a816-23dc6233de18",
@@ -79,9 +83,6 @@ PROVISORIAS = {
     "quincho-3": "a1dfd772-2021-4b40-8065-56558b727ff0",
     "quincho-4": "885a6123-f101-425e-b100-cf6dd0dea134",
     "quincho-5": "ec49ffca-ccc3-44a4-ada9-b2b1b3204f03",
-    "fogon-1": "ddf30441-1097-4239-b2dd-0781d2e8b8d6",
-    "fogon-2": "04d020ca-5615-4c82-bc01-59e21e57ed51",
-    "fogon-3": "9f267ce8-c43b-4e7c-9883-e734ae2c77c9",
     "tinas-1": "80e6aad5-54f0-4316-a43c-86c157c4f5f8",
     "tinas-2": "00d3d406-629b-47d2-ae46-6a52c5a719a8",
     "tinas-3": "68fad506-8773-45c7-a573-c0b1b2cf8443",

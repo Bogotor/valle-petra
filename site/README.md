@@ -60,7 +60,7 @@ Las genera `tools/web/recursos.py` (ver `tools/README.md`). Todas quedan sin EXI
 | --- | --- |
 | `img/encabezado/` | Foto del valle en dos recortes: ancho (escritorio) y vertical 9:16 (celular) |
 | `img/alojamientos/` | Fotos reales de interiores, en 800 y 1.200 px de ancho (`-sm` = tarjeta) |
-| `img/espacios/` | Fotos reales de espacios comunes (por ahora, una de los jardines) |
+| `img/espacios/` | Fotos reales de espacios comunes (fogón y una de los jardines) |
 | `img/provisorias/` | **Fotos de stock del diseño. No son de Valle Petra.** |
 | `img/deco/` | Iconografía diaguita del fondo (solo modo claro) |
 | `img/compartir.png` | Vista previa al compartir el enlace: logo sobre terracota, 1200 × 630 (la genera `tools/web/compartir.py`) |
@@ -70,9 +70,10 @@ Las genera `tools/web/recursos.py` (ver `tools/README.md`). Todas quedan sin EXI
 En el HTML llevan el atributo `data-provisoria` y se muestran con la etiqueta "Imagen referencial".
 Faltan fotos reales de:
 
-- Frontis de cada alojamiento: Anku, Llu Llu, Chañar, Antay y Cachi. Es la portada de cada tarjeta. Los interiores de Anku y Llu Llu son idénticos, igual que los de Antay y Cachi: solo cambia el frontis.
-- Piscina (6), quincho (5), fogón (3) y tinas (4).
+- Piscina (6), quincho (5) y tinas (4).
 - Jardines: hay 1 foto real y 4 provisorias.
+
+Los exteriores de los alojamientos y el fogón ya son reales. Anku y Llu Llu usan la misma foto de exterior, igual que Antay y Cachi.
 
 Para reemplazar una: agrega la foto original a `REALES` en `tools/web/recursos.py`, corre el script y, en `index.html`, cambia la ruta, quita `data-provisoria` y, si era la portada, también la etiqueta `ref-tag` y la clase `es-provisoria`.
 

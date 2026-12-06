@@ -1375,8 +1375,8 @@ body.lb-open { overflow: hidden; }
 .m-open:focus-visible { outline: 2px solid var(--on-photo); outline-offset: -4px; }
 
 /* ---------- Fotos provisorias ----------
-   Fotos de stock del diseño que todavía no son de Valle Petra (frontis, piscina,
-   quincho, fogón, tinas y parte de los jardines). En el HTML llevan data-provisoria
+   Fotos de stock del diseño que todavía no son de Valle Petra (piscina,
+   quincho, tinas y parte de los jardines). En el HTML llevan data-provisoria
    y se muestran con la etiqueta "Imagen referencial" hasta reemplazarlas. */
 .ref-tag {
   position: absolute; z-index: 3;
